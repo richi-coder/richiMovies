@@ -8,7 +8,6 @@ import ProductionCategory from "./ProductionCategory";
 import ProductionsCategory from "./ProductionsCategory";
 
 function ClientCategory({ data }) {
-  console.log(data, 'clientCategory');
   const { moviesData, category, productionType } = data;
   const scrollerRef = useRef();
   return (

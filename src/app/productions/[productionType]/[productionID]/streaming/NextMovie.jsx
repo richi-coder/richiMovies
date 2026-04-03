@@ -8,7 +8,7 @@ function NextMovie({ videoKey, selectVideo, ind, selected }) {
           src={`https://img.youtube.com/vi/${videoKey}/0.jpg`}
           width={200}
           height={300}
-          alt={videoKey}
+          alt={`Video thumbnail ${ind + 1}`}
           placeholder="empty"
           className="transition-transform duration-200 hover:scale-105"
         />

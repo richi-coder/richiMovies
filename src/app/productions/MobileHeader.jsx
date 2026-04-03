@@ -11,11 +11,13 @@ function MobileHeader({ font }) {
     const router = useRouter();
 
     useEffect(() => {
-        window.addEventListener('scroll', () => {
-            window.scrollY > 200 ? 
+        const handleScroll = () => {
+            window.scrollY > 200 ?
                     setBackgroundScrollClass('backdrop-blur bg-[rgba(0,0,0,0.7)]') :
                     setBackgroundScrollClass('backdrop-blur-0 bg-transparent')
-        }) 
+        }
+        window.addEventListener('scroll', handleScroll)
+        return () => window.removeEventListener('scroll', handleScroll)
     }, [])
 
     const navigateMobileMenu = (path) => {
@@ -26,13 +28,18 @@ function MobileHeader({ font }) {
     }
 
     const showMobileMenu = () => {
-        showMenu ? setShowMenu(false) : setShowMenu(true)
-        showMenu ? document.body.style.overflow = 'auto' : document.body.style.overflow = 'clip'
+        const next = !showMenu
+        setShowMenu(next)
+        document.body.style.overflow = next ? 'clip' : 'auto'
     }
+
+    useEffect(() => {
+        return () => { document.body.style.overflow = 'auto' }
+    }, [])
     
     
   return (
-    <div className={`sm:hidden flex flex-row w-full h-[7vh] transition-all duration-500 text-xl ${backgroundScrollClass}`}>
+    <div className={`sm:hidden flex flex-row w-full h-[10vh] transition-all duration-500 text-xl ${backgroundScrollClass}`}>
         <div className='flex flex-row w-full h-full items-center pl-8 gap-5'>
             <button onClick={showMobileMenu}><FaList /></button>
             <Link href={'/productions'}>

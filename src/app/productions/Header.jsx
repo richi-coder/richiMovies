@@ -10,11 +10,20 @@ function Header() {
   const [showScroll, setShowScroll] = useState('')
 
   useEffect(() => {
-    let direction = 0;
-    window.addEventListener('scroll', (e) => {
-      window.scrollY > direction ? setShowScroll('-translate-y-full') : setShowScroll('')
-      direction = window.scrollY
-    })
+    let lastY = window.scrollY;
+    const handleScroll = () => {
+      const currentY = window.scrollY;
+      const delta = currentY - lastY;
+      if (delta > 8) {
+        setShowScroll('-translate-y-full');
+        lastY = currentY;
+      } else if (delta < -8) {
+        setShowScroll('');
+        lastY = currentY;
+      }
+    }
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)
   }, [])
   
 

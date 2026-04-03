@@ -1,6 +1,5 @@
 'use client'
 import { useContext, useEffect } from 'react'
-// import { getPlaiceholder } from 'plaiceholder';
 import { TopMoviesContext } from './TopContext';
 import Image from 'next/image';
 import { removeStoredSearch } from '@/utils/sessionsStorage';
@@ -8,22 +7,6 @@ import { removeStoredSearch } from '@/utils/sessionsStorage';
 
 function BackgroudMovie() {
   const { topMoviesList, index } = useContext(TopMoviesContext);
-  // async function blurPlaceholder(url) {
-  //   const src = `https://image.tmdb.org/t/p/original${url}`;
-  //   const options = {
-  //       size: 10
-  //   }
-  //   const { base64, img } = await getPlaiceholder(src, options)
-  //   return { base64, img }
-  // }
-
-  // const moviesList = topMoviesList.map(async(topMovie) => {
-  //     const blurData = await blurPlaceholder(topMovie.url)
-  //     return {
-  //       ...topMovie,
-  //       ...blurData
-  //     }
-  // })
 
   useEffect(() => {
     removeStoredSearch('searchStored')
@@ -43,12 +26,10 @@ function BackgroudMovie() {
                       width={1500}
                       height={950}
                       className={`-z-10 transition-all duration-1000 w-[150vw] opacity-0 backgroundImage`}
-                      alt={topMovie.url}
+                      alt={topMovie.title || 'Featured movie backdrop'}
                       placeholder='empty'
                       key={movieIndex}
                       priority={true}
-                      // blurDataURL={base64}
-                      // {...img}
                   /> :
                   null
                 }

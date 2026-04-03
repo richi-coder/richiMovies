@@ -5,7 +5,7 @@ const inter = Inter({ subsets: ['latin'], fallback: ['system-ui', 'monospace'] }
 
 export const metadata = {
   title: 'richiTrailers',
-  description: 'Using Next to clone a know app!',
+  description: 'Discover and watch trailers for your favorite movies and TV shows.',
 }
 
 export default function RootLayout({ children }) {

@@ -26,29 +26,26 @@ export const fetchCategoriesSeries = async (category) => {
 
 // Fetch a movie for the moviePage
 export const fetchSpecificMovie = async (productionID, productionType) => {
-    const url = `https://api.themoviedb.org/3/${productionType}/${productionID}?api_key=${process.env.API_KEY}`;
-    const res = await fetch(url);
-    const data = res.json();
+    const url = `https://api.themoviedb.org/3/${productionType}/${productionID}`;
+    const data = await fetchData(url);
     return data;
-} 
+}
 
 // Fetch a movie trailer for the moviePage
 export const fetchSpecificProductionTrailers = async (productionID, productionType) => {
-    const url = `https://api.themoviedb.org/3/${productionType}/${productionID}/videos?api_key=${process.env.API_KEY}`;
-    const res = await fetch(url);
-    const data = await res.json()
+    const url = `https://api.themoviedb.org/3/${productionType}/${productionID}/videos`;
+    const data = await fetchData(url);
     return data;
-} 
+}
 
 // Fetching productions for productionsType PAGE
 export const fetchProductionTypePage = async (mediatype) => {
-    const url = `https://api.themoviedb.org/3/discover/${mediatype}?api_key=${process.env.API_KEY}`;
+    const url = `https://api.themoviedb.org/3/discover/${mediatype}`;
     const fetchMethod = {
         next: {
             revalidate: 7200
         }
     }
-    const res = await fetch(url, fetchMethod);
-    const data = await res.json();
+    const data = await fetchData(url, fetchMethod);
     return data;
 }

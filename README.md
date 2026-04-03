@@ -54,9 +54,8 @@ framework.
 
 ### Code Quality
 
-- [TypeScript](https://www.typescriptlang.org/) – Static type checker for end-to-end typesafety
-- [Prettier](https://prettier.io/) – Opinionated code formatter for consistent code style
-- [ESLint](https://eslint.org/) – Pluggable linter for Next.js and TypeScript
+- [ESLint](https://eslint.org/) – Pluggable linter for Next.js
+- [Cypress](https://www.cypress.io/) – End-to-end testing framework
 
 ### Miscellaneous
 

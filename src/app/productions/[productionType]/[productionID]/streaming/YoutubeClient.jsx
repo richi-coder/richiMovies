@@ -48,7 +48,7 @@ function YoutubeClient({ videoKeys, params, videoEnded, index }) {
           // loading={string}                  // defaults -> undefined
           opts={opts}                        // defaults -> {}
           onReady={mount ? onPlayerReady : null}                    // defaults -> noop
-          onPlay={() => console.log('PLYAAAAING')}                     // defaults -> noop
+          // onPlay={func}                     // defaults -> noop
           // onPause={func}                    // defaults -> noop
           onEnd={videoEnded}                      // defaults -> noop
           // onError={func}                    // defaults -> noop
