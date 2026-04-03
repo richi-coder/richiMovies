@@ -1,6 +1,6 @@
 'use client'
 import { fetchSuggestions } from '@/services/ClientService'
-import { Suspense, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import ClientCategory from '../../ClientCategory'
 
 function Suggestions() {
@@ -10,9 +10,11 @@ function Suggestions() {
 
     useEffect(() => {
         window.addEventListener('scroll', checkScroll)
+        return () => window.removeEventListener('scroll', checkScroll)
     }, [])
 
     const checkScroll = () => {
+      if (!suggestionsRef.current) return;
       const yPosition = suggestionsRef.current.getBoundingClientRect().top - window.innerHeight;
       if (dataFetched === false) {
         if (yPosition < 150) {
@@ -27,8 +29,6 @@ function Suggestions() {
     
   return (
     <div ref={suggestionsRef} className='w-full bg-black py-12 sm:py-24'>
-      {/* <Suspense fallback={<></>}> */}
-          <>
           {
               suggestedMovies ?
               <div>
@@ -37,8 +37,6 @@ function Suggestions() {
               </div> :
               null
           }
-          </>
-      {/* </Suspense> */}
     </div>
     
   )

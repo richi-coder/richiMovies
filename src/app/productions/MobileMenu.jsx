@@ -22,24 +22,24 @@ function MobileMenu({ showMobileMenu, font, navigateMobileMenu }) {
                         Search <FaSearch />
                     </div>
                 </button>
-                <button 
+                <button
                     onClick={() => navigateMobileMenu('/')}
-                    className="w-full">Home</button>
+                    className="w-full py-5">Home</button>
                 <button
                     onClick={() => navigateMobileMenu('/productions/movie')}
-                    className="w-full">
+                    className="w-full py-5">
                     Movies
                 </button>
                 <button
                     onClick={() => navigateMobileMenu('/productions/tv')}
-                    className="w-full">
+                    className="w-full py-5">
                     Series
                 </button>
                 <button
                     onClick={() => navigateMobileMenu('/admin')}
-                    className="w-full">
+                    className="w-full py-5">
                     Admin
-                    </button>
+                </button>
             </div>
         </div>
     </div>

@@ -17,7 +17,7 @@ async function Background({ backgroundURL }) {
                 width={1500}
                 height={950}
                 className='-z-10 transition-all duration-500 w-[150vw]'
-                alt={backgroundURL}
+                alt="Production backdrop"
                 placeholder='blur'
                 blurDataURL={base64}
                 {...img}

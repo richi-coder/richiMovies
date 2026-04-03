@@ -17,7 +17,7 @@ export const fetchTopPageMovies = async (category) => {
 // Fetch productions for homePosters, using same code as /api/productions
 export const fetchHomePosters = async () => {
     const mediatype = 'movie'
-    const url = `https://api.themoviedb.org/3/discover/${mediatype}?page=1&primary_release_year=2023&sort_by=popularity.desc`;
+    const url = `https://api.themoviedb.org/3/discover/${mediatype}?page=1&primary_release_year=${new Date().getFullYear()}&sort_by=popularity.desc`;
     const options = {
         method: 'GET',
         headers: {

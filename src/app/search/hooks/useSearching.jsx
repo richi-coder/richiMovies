@@ -25,7 +25,6 @@ export default function useSearching() {
     const searchMovies = (e) => {
 
           e.preventDefault();
-          console.log(query.input, savedInput.current);
           if (!validateSearch(query.input, savedInput.current)) return
 
           setQuery({
@@ -54,7 +53,12 @@ export default function useSearching() {
                 }
                 savedInput.current = query.input;
               })
-              .catch(err => console.log(err, 'Error fetching productions!')) 
+              .catch(() => {
+                setQuery({
+                  ...query,
+                  state: loadingState.NOT_FOUND
+                })
+              })
 
         }
     

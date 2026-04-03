@@ -10,12 +10,14 @@ function DesktopHeader({ font }) {
     const router = useRouter();
 
     useEffect(() => {
-        window.addEventListener('scroll', () => {
-            window.scrollY > 200 ? 
+        const handleScroll = () => {
+            window.scrollY > 200 ?
                     setBackgroundScrollClass('backdrop-blur bg-[rgba(0,0,0,0.7)]') :
                     setBackgroundScrollClass('backdrop-blur-0 bg-transparent')
-        }) 
+        }
+        window.addEventListener('scroll', handleScroll)
         setProductionChoice(window.location.pathname)
+        return () => window.removeEventListener('scroll', handleScroll)
     }, [])
 
     const navigateProductions = (productionType) => {
@@ -29,7 +31,7 @@ function DesktopHeader({ font }) {
     
     
   return (
-    <div className={`sm:flex sm:flex-row w-full h-[7vh] hidden transition-all duration-500 text-lg ${backgroundScrollClass}`}>
+    <div className={`sm:flex sm:flex-row w-full h-[10vh] hidden transition-all duration-500 text-lg ${backgroundScrollClass}`}>
         <div className='flex flex-row w-3/4 h-full items-center pl-24 gap-5'>
             <button
                 onClick={() => navigateProductions('')}>

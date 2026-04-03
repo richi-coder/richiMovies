@@ -6,7 +6,7 @@ import Modal from "./Modal";
 import Image from "next/image";
 import { revalidatePage } from "../../services/Revalidation";
 
-function BlockContainer({ revalidateList }) {
+function BlockContainer() {
   const [showModal, setShowModal] = useState(false);
   const [pathToRevalidate, setPathToRevalidate] = useState('');
   const [buttonState, setButtonState] = useState({

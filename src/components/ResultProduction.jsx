@@ -14,7 +14,7 @@ export default function ResultProduction({ searchedProduction: movie }) {
           src={`https://image.tmdb.org/t/p/w500${imageURL}`}
           width={200}
           height={300}
-          alt={movie.id}
+          alt={movie.title || movie.name}
           placeholder="empty"
           className="transition-transform duration-200 hover:scale-105"
         /> :

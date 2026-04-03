@@ -17,7 +17,6 @@ export const readSearchFromSessionStorage = () => {
         }
         return initState
     } catch (error) {
-        console.log('error', error);
         return initState
     }
 
